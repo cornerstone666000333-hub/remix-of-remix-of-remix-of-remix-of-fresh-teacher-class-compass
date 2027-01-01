@@ -184,13 +184,13 @@ function RootComponent() {
       {section === 'library' ? <LibraryShell lightweight={hub}><Outlet /></LibraryShell> : <Outlet />}
       <GlobalMusicPlayer />
       <FloatingVideoDock />
-      {section !== 'bookshop' && <WhatsAppChat />}
+      {section !== 'bookshop' && section !== 'jobs' && <WhatsAppChat />}
       {section === 'library' && !hub && <FloatingLibraryInstallButton />}
       <RouteProgressBar />
       <AppBottomNav />
       <VisitorNotices app={entertainment ? 'freshflix' : 'library'} />
       <Toaster />
-      {!hub && <SeasonalOverlay />}
+      {!hub && section !== 'jobs' && <SeasonalOverlay />}
       </MusicPlayerProvider>
     </QueryClientProvider>
   );

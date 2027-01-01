@@ -299,3 +299,7 @@
 # Entertainment banner parity
 - [x] Copy the live repository’s FreshFlix logo and featured banners for FreshFlix, Fresh TV, Fresh Radio, FreshTube and Fresh Music; retain Reelplexi and existing catalogs.
 - [x] Verify all five banners at desktop and phone sizes, logo loading, previous/next controls, reduced-motion behavior and layout; nine carousel tests pass and build checks are clean.
+
+# Jobs repository import
+- [x] Import original pages, scoped design and static archive; add Jobs to the bottom navigation.
+- [x] Verify archive search, detail/company/alert navigation, desktop/phone appearance and build checks; 33 focused tests and browser checks pass. The original alert form remains an explicitly labelled preview without email delivery.

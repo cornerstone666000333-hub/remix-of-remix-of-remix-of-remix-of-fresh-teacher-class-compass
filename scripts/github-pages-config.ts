@@ -11,6 +11,7 @@ export function githubPagesPaths() {
   const paths = [...new Set([
     '/', '/library', '/about', '/cookies', '/disclaimer', '/privacy', '/terms', '/search', '/sitemap.xml',
     // Independent Entertainment hub and section entry pages.
+    '/jobs', '/jobs/browse', '/jobs/companies', '/jobs/alerts',
     '/entertainment', '/tv', '/tube', '/tube/education/all', '/music', '/games',
     ...['radio', 'tv', 'tube', 'music', 'games'].flatMap(section =>
       ['about', 'disclaimer', 'terms', 'privacy', 'copyright'].map(kind => `/${section}/${kind}`),
