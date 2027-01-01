@@ -173,7 +173,6 @@ html[data-app="jobs"] .banner-years{background:color-mix(in oklch,var(--card) 8%
 html[data-app="jobs"] .banner-years>span{font-size:11px;color:var(--hero-muted)}
 html[data-app="jobs"] .banner-years a{display:flex;justify-content:space-between;gap:12px;padding:15px 0;border-bottom:1px solid var(--hero-line);font-size:12px}
 html[data-app="jobs"] .banner-years a:last-child{border:none}
-html[data-app="jobs"] .site-footer{background:var(--card);border-top:1px solid var(--border)}
 html[data-app="jobs"] .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:50px;padding-block:48px}
 html[data-app="jobs"] .footer-grid h3{font-family:"DM Sans",sans-serif;font-size:9px;letter-spacing:1.2px;margin-bottom:18px;color:var(--muted-foreground)}
 html[data-app="jobs"] .footer-grid p,html[data-app="jobs"] .footer-grid>div>a:not(.brand){display:block;font-size:11px;line-height:1.8;color:var(--muted-foreground);margin-top:10px}
@@ -347,3 +346,18 @@ html[data-app="jobs"] .bg-hero{background:var(--hero);}
 html[data-app="jobs"] .text-hero{color:var(--hero);}
 html[data-app="jobs"] .bg-hero-muted{background:var(--hero-muted);}
 html[data-app="jobs"] .text-hero-muted{color:var(--hero-muted);}
+
+/* Shared app chrome retains the Library presentation, separate from archive typography. */
+html[data-app="jobs"] .wooden-top-bar { font-family: var(--font-sans); }
+html[data-app="jobs"] .jobs-shared-menu { display: flex; flex-direction: column; margin-top: 20px; gap: 8px; }
+html[data-app="jobs"] .jobs-shared-menu a { padding: 12px; border-radius: 8px; }
+html[data-app="jobs"] .jobs-shared-menu a:hover, html[data-app="jobs"] .jobs-shared-menu a[aria-current] { background: var(--muted); }
+html[data-app="jobs"].dark {
+  --background: oklch(0.20 0.02 280); --foreground: oklch(0.94 0.01 280);
+  --card: oklch(0.25 0.025 280); --card-foreground: var(--foreground);
+  --muted: oklch(0.30 0.025 280); --muted-foreground: oklch(0.76 0.02 280);
+  --accent: var(--muted); --accent-foreground: var(--foreground);
+  --border: oklch(0.38 0.025 280); --input: var(--border);
+  --cream: var(--card); --lilac: oklch(0.32 0.055 290); --peach: oklch(0.30 0.03 77);
+  --sage: oklch(0.30 0.035 158); --sage-ink: oklch(0.85 0.05 158);
+}

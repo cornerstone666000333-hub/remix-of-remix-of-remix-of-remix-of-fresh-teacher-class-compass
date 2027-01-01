@@ -10,7 +10,7 @@ export const Route = createFileRoute('/jobs')({staticData: { sitemap: false },
 });
 function JobsLayout() {
   useIsolateFromLibraryStyles();
-  return <div className="jobs-section"><SiteHeader /><main><Outlet /></main><SiteFooter /></div>;
+  return <div className="jobs-section"><SiteHeader /><main id="jobs-main"><Outlet /></main><SiteFooter /></div>;
 }
 function JobsError({ reset }: ErrorComponentProps) {
   const router = useRouter();

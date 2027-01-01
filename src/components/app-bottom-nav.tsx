@@ -24,8 +24,8 @@ export function appSection(pathname: string): AppSection {
 const tabs = [
   { section: 'library', to: '/library', label: 'Library', Icon: LibraryBig },
   { section: 'bookshop', to: '/bookshop', label: 'Bookshop', Icon: ShoppingBag },
-  { section: 'entertainment', to: '/entertainment', label: 'Entertainment', Icon: Clapperboard },
   { section: 'jobs', to: '/jobs', label: 'Jobs', Icon: BriefcaseBusiness },
+  { section: 'entertainment', to: '/entertainment', label: 'Entertainment', Icon: Clapperboard },
 ] as const;
 
 /** Group all media sections under the Entertainment hub without changing their themes. */

@@ -1,11 +1,56 @@
-import { Link } from '@tanstack/react-router';
-import { useState } from 'react';
-import { BriefcaseBusiness, Menu, X } from 'lucide-react';
+import { Link, useLocation, useNavigate } from '@tanstack/react-router';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
+import { BriefcaseBusiness, Menu, Search } from 'lucide-react';
+import { WoodenTopBar } from '@/components/navigation/wooden-top-bar';
+import { ThemeToggle } from '@/components/navigation/theme-toggle';
+import { SearchShortcut, useSearchShortcut } from '@/components/navigation/search-shortcut';
+import { SearchDialog } from '@/components/navigation/search-dialog';
+import { SiteFooter as SharedFooter } from '@/components/site-footer';
+import { BrandSlogan } from '@/components/shared/brand-slogan';
+import { Button } from '@/components/ui/button';
+import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
+import { jobsOptions } from '@/lib/jobs/catalog';
+
+const links = [
+  { to: '/jobs', label: 'Fresh Jobs home' },
+  { to: '/jobs/browse', label: 'Find Jobs' },
+  { to: '/jobs/companies', label: 'Companies' },
+  { to: '/jobs/alerts', label: 'Job Alerts' },
+] as const;
+
 export function SiteHeader() {
- const [open,setOpen]=useState(false);
- return <header className="site-header"><div className="container header-inner"><Link to="/jobs" className="brand" aria-label="Fresh Jobs home"><span className="brand-mark"><BriefcaseBusiness size={20}/></span>Fresh Jobs</Link><nav className={open?'navigation navigation-open':'navigation'} aria-label="Main navigation" onClick={()=>setOpen(false)}><Link to="/jobs/browse" activeProps={{className:'nav-active'}}>Find Jobs</Link><Link to="/jobs/companies" activeProps={{className:'nav-active'}}>Companies</Link><Link to="/jobs/alerts" activeProps={{className:'nav-active'}}>Job Alerts</Link></nav><Link to="/jobs/browse" className="header-action">Browse jobs</Link><button className="menu-button" aria-label={open?'Close menu':'Open menu'} aria-expanded={open} onClick={()=>setOpen(!open)}>{open?<X size={22}/>:<Menu size={22}/>}</button></div></header>;
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const path = useLocation({ select: location => location.pathname });
+  const navigate = useNavigate();
+  const client = useQueryClient();
+  const openSearch = useCallback(() => { setMenuOpen(false); setSearchOpen(true); }, []);
+  useSearchShortcut(openSearch);
+  useEffect(() => { setMenuOpen(false); setSearchOpen(false); }, [path]);
+  const search = useCallback(async (q: string) => {
+    const result = await client.fetchQuery(jobsOptions(client, { q }));
+    return { total: result.total, items: result.items.slice(0, 5).map(row => ({
+      id: String(row[0]), title: row[1], detail: `${row[2]} · ${row[3] || 'Uganda'}`,
+      icon: <BriefcaseBusiness aria-hidden="true" />,
+      select: () => { void navigate({ to: '/jobs/$id', params: { id: String(row[0]) } }); },
+    })) };
+  }, [client, navigate]);
+  return <>
+    <a className="sr-only" href="#jobs-main">Skip to jobs</a>
+    <WoodenTopBar menu={<Sheet open={menuOpen} onOpenChange={setMenuOpen}>
+      <SheetTrigger asChild><Button variant="source" size="source" className="library-icon-control" aria-label="Open Jobs menu"><Menu /></Button></SheetTrigger>
+      <SheetContent side="left" aria-describedby={undefined} className="overflow-y-auto bg-background text-foreground">
+        <SheetTitle>Fresh Jobs</SheetTitle>
+        <nav className="jobs-shared-menu" aria-label="Jobs">{links.map(link => <SheetClose asChild key={link.to}><Link to={link.to} aria-current={path === link.to ? 'page' : undefined}>{link.label}</Link></SheetClose>)}</nav>
+      </SheetContent>
+    </Sheet>} brand={<Link to="/jobs" className="library-brand" aria-label="Fresh Jobs home"><span>FRESH TEACHER'S JOBS</span><BrandSlogan className="library-brand-caption" /></Link>}
+      actions={<><Button ref={trigger} variant="source" size="source" className="library-icon-control library-search-control" aria-label="Search Jobs" aria-keyshortcuts="Control+K Meta+K /" aria-haspopup="dialog" aria-expanded={searchOpen} onClick={openSearch}><Search /><SearchShortcut /></Button><ThemeToggle section="jobs" /></>} />
+    <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} triggerRef={trigger} title="Search Jobs" inputLabel="Quick search Jobs" placeholder="Job title, company or location…" resultLabel="Jobs" historyKey="fresh-jobs-recent-searches" popular={['Accountant', 'Teacher', 'Driver', 'Kampala', 'NGO']} search={search} emptyHint="Try another job title, company or location." onViewAll={q => { void navigate({ to: '/jobs/browse', search: q ? { q } : {} }); }} />
+  </>;
 }
 export function SiteFooter() {
- return <footer className="site-footer"><div className="container"><div className="footer-grid"><div><Link to="/jobs" className="brand"><span className="brand-mark"><BriefcaseBusiness size={18}/></span>Fresh Jobs</Link><p>Your fresh source of Uganda jobs — connecting ambition with opportunity.</p><p>An archive of original listings dating back to 2012.</p></div><div><h3>JOB-SEEKERS</h3><Link to="/jobs/browse">Browse jobs</Link><Link to="/jobs/companies">Companies</Link><Link to="/jobs/alerts">Job alerts</Link><Link to="/jobs" hash="fields">Categories</Link></div><div><h3>THE ARCHIVE</h3><Link to="/jobs/browse" search={{year:'2026'}}>2026 jobs</Link><Link to="/jobs/browse" search={{sort:'oldest'}}>Explore the history</Link><Link to="/jobs/browse" search={{location:'Kampala'}}>Jobs in Kampala</Link></div><div><h3>FRESH JOBS</h3><p>Original listings. Original dates.</p><p>Check the source listing for current availability before applying.</p></div></div><div className="footer-bottom"><span>© {new Date().getUTCFullYear()} Fresh Jobs</span><span>Listings sourced from <a href="https://theugandanjobline.com" target="_blank" rel="noreferrer">The Ugandan Jobline</a>, <a href="https://www.ugjobnet.com" target="_blank" rel="noreferrer">Ugjobnet</a>, <Link to="/jobs/browse" search={{source:'whatsapp'}}>WhatsApp adverts</Link> and <Link to="/jobs/browse" search={{source:'brightermonday'}}>BrighterMonday</Link>.</span></div></div></footer>;
+  return <SharedFooter owner="Fresh Jobs. Archived listings: check the source for current availability." quickLinks={links} />;
 }
-export function LoadingJobs(){return <div className="container loading-state" role="status"><span className="loading-dot"/> Loading the job archive…</div>;}
+export function LoadingJobs() { return <div className="container loading-state" role="status"><span className="loading-dot" /> Loading the job archive…</div>; }

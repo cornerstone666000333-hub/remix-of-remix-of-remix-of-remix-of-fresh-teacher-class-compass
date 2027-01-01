@@ -303,3 +303,8 @@
 # Jobs repository import
 - [x] Import original pages, scoped design and static archive; add Jobs to the bottom navigation.
 - [x] Verify archive search, detail/company/alert navigation, desktop/phone appearance and build checks; 33 focused tests and browser checks pass. The original alert form remains an explicitly labelled preview without email delivery.
+
+# Shared Jobs and Bookshop experience
+- [x] Reorder bottom navigation and give Jobs the wooden header with job-only search and shared footer.
+- [x] Restore shared chat, scroll-to-top, install shortcut, section theme controls and consistent door/decorations.
+- [x] Verify desktop/phone interactions, focused tests and build checks; save changes.
