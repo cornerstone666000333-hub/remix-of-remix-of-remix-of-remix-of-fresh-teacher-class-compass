@@ -1,3 +1,9 @@
+# FreshFlix discovery and desktop playback
+
+- [x] Add explicit shelf links, end cards and genre shortcuts; counts use available catalog totals.
+- [x] Enable continuous explore scrolling without skipping the first catalog batch and fit desktop playback within the screen.
+- [x] Desktop/phone catalog links, end cards, genre shortcuts, exploration beyond page three and player sizing pass browser checks; 80 focused tests pass. Live provider playback was not tested.
+
 # Repository import (Fresh-Teacher/fresh-teacher.github.io)
 
 # Independent Entertainment sections

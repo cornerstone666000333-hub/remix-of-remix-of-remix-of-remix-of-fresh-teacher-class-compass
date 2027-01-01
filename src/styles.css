@@ -1114,6 +1114,11 @@ html[data-app="freshflix"] body { font-family: var(--font-sans); background-colo
   color: var(--media-foreground);
   background: var(--media-background);
 }
+.freshflix-watch-frame { width: 100%; aspect-ratio: 16 / 9; margin-inline: auto; }
+@media (min-width: 768px) {
+  /* Width follows the height budget so the whole 16:9 picture and controls fit. */
+  .freshflix-watch-frame { width: min(100%, calc((100dvh - var(--library-appbar-height, 64px) - var(--app-bottom-nav-height, 64px) - 64px) * 16 / 9)); }
+}
 .freshflix-player.player-awaiting-frame,
 .freshflix-player.player-awaiting-frame[data-layout='video'] {
   background: transparent;
