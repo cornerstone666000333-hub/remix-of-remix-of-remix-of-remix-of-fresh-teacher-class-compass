@@ -1,3 +1,9 @@
+# Clickable Shop book animations
+
+- [ ] Link animated textbook thumbnails to their matching catalog details, preserving hover names.
+- [ ] Link horizontal Readers covers to individual details and show names on hover and keyboard focus.
+- [ ] Verify desktop/phone navigation, hover titles and focused tests.
+
 # Shop label and animated book
 
 - [x] Rename only the bottom tab to Shop, retaining the shopping-bag icon and existing catalog.

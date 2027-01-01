@@ -117,6 +117,7 @@ import { Route as BookshopPostWhyAcademicBookshopsInKampalaStandOutRouteImport }
 import { Route as BookshopPostWinnersBookshopIsNowOnlineAndHereToStayRouteImport } from './routes/bookshop.post_.winners-bookshop-is-now-online-and-here-to-stay'
 import { Route as BookshopProductPageBookIdRouteImport } from './routes/bookshop.product-page.$bookId'
 import { Route as BookshopProductPageArrowRegisterRouteImport } from './routes/bookshop.product-page_.arrow-register'
+import { Route as BookshopReadersReaderIdRouteImport } from './routes/bookshop.readers.$readerId'
 import { Route as BookshopSellerSellerIdRouteImport } from './routes/bookshop.seller.$sellerId'
 import { Route as BookshopShopAlevelRouteImport } from './routes/bookshop.shop_.alevel'
 import { Route as BookshopShopFaithRouteImport } from './routes/bookshop.shop_.faith'
@@ -712,6 +713,11 @@ const BookshopProductPageArrowRegisterRoute =
     path: '/product-page/arrow-register',
     getParentRoute: () => BookshopRoute,
   } as any)
+const BookshopReadersReaderIdRoute = BookshopReadersReaderIdRouteImport.update({
+  id: '/readers/$readerId',
+  path: '/readers/$readerId',
+  getParentRoute: () => BookshopRoute,
+} as any)
 const BookshopSellerSellerIdRoute = BookshopSellerSellerIdRouteImport.update({
   id: '/seller/$sellerId',
   path: '/seller/$sellerId',
@@ -1003,6 +1009,7 @@ export interface FileRoutesByFullPath {
   '/bookshop/post/winners-bookshop-is-now-online-and-here-to-stay': typeof BookshopPostWinnersBookshopIsNowOnlineAndHereToStayRoute
   '/bookshop/product-page/$bookId': typeof BookshopProductPageBookIdRoute
   '/bookshop/product-page/arrow-register': typeof BookshopProductPageArrowRegisterRoute
+  '/bookshop/readers/$readerId': typeof BookshopReadersReaderIdRoute
   '/bookshop/seller/$sellerId': typeof BookshopSellerSellerIdRoute
   '/bookshop/shop/alevel': typeof BookshopShopAlevelRoute
   '/bookshop/shop/faith': typeof BookshopShopFaithRoute
@@ -1141,6 +1148,7 @@ export interface FileRoutesByTo {
   '/bookshop/post/winners-bookshop-is-now-online-and-here-to-stay': typeof BookshopPostWinnersBookshopIsNowOnlineAndHereToStayRoute
   '/bookshop/product-page/$bookId': typeof BookshopProductPageBookIdRoute
   '/bookshop/product-page/arrow-register': typeof BookshopProductPageArrowRegisterRoute
+  '/bookshop/readers/$readerId': typeof BookshopReadersReaderIdRoute
   '/bookshop/seller/$sellerId': typeof BookshopSellerSellerIdRoute
   '/bookshop/shop/alevel': typeof BookshopShopAlevelRoute
   '/bookshop/shop/faith': typeof BookshopShopFaithRoute
@@ -1288,6 +1296,7 @@ export interface FileRoutesById {
   '/bookshop/post_/winners-bookshop-is-now-online-and-here-to-stay': typeof BookshopPostWinnersBookshopIsNowOnlineAndHereToStayRoute
   '/bookshop/product-page/$bookId': typeof BookshopProductPageBookIdRoute
   '/bookshop/product-page_/arrow-register': typeof BookshopProductPageArrowRegisterRoute
+  '/bookshop/readers/$readerId': typeof BookshopReadersReaderIdRoute
   '/bookshop/seller/$sellerId': typeof BookshopSellerSellerIdRoute
   '/bookshop/shop_/alevel': typeof BookshopShopAlevelRoute
   '/bookshop/shop_/faith': typeof BookshopShopFaithRoute
@@ -1436,6 +1445,7 @@ export interface FileRouteTypes {
     | '/bookshop/post/winners-bookshop-is-now-online-and-here-to-stay'
     | '/bookshop/product-page/$bookId'
     | '/bookshop/product-page/arrow-register'
+    | '/bookshop/readers/$readerId'
     | '/bookshop/seller/$sellerId'
     | '/bookshop/shop/alevel'
     | '/bookshop/shop/faith'
@@ -1574,6 +1584,7 @@ export interface FileRouteTypes {
     | '/bookshop/post/winners-bookshop-is-now-online-and-here-to-stay'
     | '/bookshop/product-page/$bookId'
     | '/bookshop/product-page/arrow-register'
+    | '/bookshop/readers/$readerId'
     | '/bookshop/seller/$sellerId'
     | '/bookshop/shop/alevel'
     | '/bookshop/shop/faith'
@@ -1720,6 +1731,7 @@ export interface FileRouteTypes {
     | '/bookshop/post_/winners-bookshop-is-now-online-and-here-to-stay'
     | '/bookshop/product-page/$bookId'
     | '/bookshop/product-page_/arrow-register'
+    | '/bookshop/readers/$readerId'
     | '/bookshop/seller/$sellerId'
     | '/bookshop/shop_/alevel'
     | '/bookshop/shop_/faith'
@@ -2549,6 +2561,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BookshopProductPageArrowRegisterRouteImport
       parentRoute: typeof BookshopRoute
     }
+    '/bookshop/readers/$readerId': {
+      id: '/bookshop/readers/$readerId'
+      path: '/readers/$readerId'
+      fullPath: '/bookshop/readers/$readerId'
+      preLoaderRoute: typeof BookshopReadersReaderIdRouteImport
+      parentRoute: typeof BookshopRoute
+    }
     '/bookshop/seller/$sellerId': {
       id: '/bookshop/seller/$sellerId'
       path: '/seller/$sellerId'
@@ -2827,6 +2846,7 @@ interface BookshopRouteChildren {
   BookshopPostWinnersBookshopIsNowOnlineAndHereToStayRoute: typeof BookshopPostWinnersBookshopIsNowOnlineAndHereToStayRoute
   BookshopProductPageBookIdRoute: typeof BookshopProductPageBookIdRoute
   BookshopProductPageArrowRegisterRoute: typeof BookshopProductPageArrowRegisterRoute
+  BookshopReadersReaderIdRoute: typeof BookshopReadersReaderIdRoute
   BookshopSellerSellerIdRoute: typeof BookshopSellerSellerIdRoute
   BookshopShopAlevelRoute: typeof BookshopShopAlevelRoute
   BookshopShopFaithRoute: typeof BookshopShopFaithRoute
@@ -2873,6 +2893,7 @@ const BookshopRouteChildren: BookshopRouteChildren = {
     BookshopPostWinnersBookshopIsNowOnlineAndHereToStayRoute,
   BookshopProductPageBookIdRoute: BookshopProductPageBookIdRoute,
   BookshopProductPageArrowRegisterRoute: BookshopProductPageArrowRegisterRoute,
+  BookshopReadersReaderIdRoute: BookshopReadersReaderIdRoute,
   BookshopSellerSellerIdRoute: BookshopSellerSellerIdRoute,
   BookshopShopAlevelRoute: BookshopShopAlevelRoute,
   BookshopShopFaithRoute: BookshopShopFaithRoute,

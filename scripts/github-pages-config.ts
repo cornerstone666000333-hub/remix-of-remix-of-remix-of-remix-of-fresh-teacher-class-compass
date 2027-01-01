@@ -1,4 +1,5 @@
 import resources from '../src/data/resource-manifest.json';
+import { readerCovers } from '../src/lib/bookshop/reader-covers';
 import legacy from '../src/data/legacy/manifest.json';
 // Checked-in copy of the category list (kept in step by src/test/sitemap.test.ts); the app's own list needs path aliases this file cannot use.
 import categorySlugs from '../src/data/freshflix/category-slugs.json';
@@ -25,6 +26,7 @@ export function githubPagesPaths() {
     '/music/artists', '/music/top-100',
     // Bookshop pages included in sitemap.xml.
     '/bookshop',
+    ...readerCovers.map(book => `/bookshop/readers/${book.slug}`),
     '/bookshop/about',
     '/bookshop/blog',
     '/bookshop/help',
