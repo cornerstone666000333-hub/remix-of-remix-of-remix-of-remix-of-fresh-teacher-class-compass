@@ -1,3 +1,9 @@
+# Shop label and animated book
+
+- [x] Rename only the bottom tab to Shop, retaining the shopping-bag icon and existing catalog.
+- [x] Connect the animated book to the saved app-owned Winners Bookshop artwork.
+- [x] Desktop and phone checks confirm Shop, preserved tab order, original atlas loading and the animated book; 11 cover/animation tests pass and build checks are clean.
+
 # FreshFlix discovery and desktop playback
 
 - [x] Add explicit shelf links, end cards and genre shortcuts; counts use available catalog totals.
